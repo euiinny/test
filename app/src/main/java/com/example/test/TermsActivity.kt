@@ -19,6 +19,9 @@ class TermsActivity : AppCompatActivity() {
         val btnBack = findViewById<TextView>(R.id.btnBack)
         val btnNext = findViewById<Button>(R.id.btnNext)
 
+        // [수정 필요 부분] LoginActivity에서 넘겨받은 이메일 데이터를 받습니다.
+        val userEmail = intent.getStringExtra("USER_EMAIL")
+
         setupTerm(R.id.tvTerm1, R.id.cbTerm1, "서비스 이용약관", "여기에 서비스 이용약관 내용을 넣으세요...")
         setupTerm(R.id.tvTerm2, R.id.cbTerm2, "알림 분석 동의", "여기에 알림 분석 동의 내용을 넣으세요...")
         setupTerm(R.id.tvTerm3, R.id.cbTerm3, "문자 분석 동의", "여기에 문자 분석 동의 내용을 넣으세요...")
@@ -34,6 +37,10 @@ class TermsActivity : AppCompatActivity() {
 
             if (cb1.isChecked && cb2.isChecked && cb3.isChecked && cb4.isChecked) {
                 val intent = Intent(this, PasswordSetupActivity::class.java)
+                
+                // [수정 필요 부분] 비밀번호 설정 화면으로 이메일 데이터를 계속 전달합니다.
+                intent.putExtra("USER_EMAIL", userEmail)
+                
                 startActivity(intent)
             } else {
                 Toast.makeText(this, "모든 필수 약관에 동의해주세요.", Toast.LENGTH_SHORT).show()

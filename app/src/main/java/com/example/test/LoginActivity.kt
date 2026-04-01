@@ -30,6 +30,11 @@ class LoginActivity : AppCompatActivity() {
 
         btnRegister.setOnClickListener {
             val intent = Intent(this, TermsActivity::class.java)
+            
+            // [수정 필요 부분] Firebase 연동 시 사용자가 입력한 아이디(이메일)를 다음 화면으로 넘겨줘야 합니다.
+            val userEmail = etUsername.text.toString()
+            intent.putExtra("USER_EMAIL", userEmail)
+            
             startActivity(intent)
         }
     }
